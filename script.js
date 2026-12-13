@@ -258,12 +258,12 @@ function renderStats() {
     wrap.appendChild(li);
   });
   const facts = [
-    ["Started coding", "Elementary school"],
-    ["First platforms", "Khan Academy · Scratch"],
-    ["Coding before AI", "Yes — by years"],
-    ["Primary languages", "JavaScript · Java · C#"],
+    ["Grade", "10th (Sophomore)"],
+    ["Current APs", "Calc · Physics · Euro"],
+    ["Started coding", "2019 (Khan Academy)"],
+    ["Astra Nova", "Thriving w/ Distinction"],
+    ["BJJ", "Orange belt · Kids coach"],
     ["Based in", "Solvang, California"],
-    ["Off the clock", "Jiu jitsu · Math"],
   ];
   const fw = $("#facts");
   facts.forEach(([k, v]) => {
