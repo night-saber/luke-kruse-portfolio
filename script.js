@@ -3,10 +3,6 @@
  * The story this site tells: a kid who started writing code in elementary
  * school, years before AI could write it for him. Self-taught, project by
  * project, on Khan Academy and Scratch and then real engines.
- *
- * NOTE: Khan Academy / Scratch project entries are marked `needsDetail: true`
- * until the specifics are pulled from the source (email archive / profile).
- * They deliberately claim no invented names, dates or view counts.
  */
 
 const TIMELINE = [
@@ -48,7 +44,6 @@ const TIMELINE = [
 ];
 
 const PROJECTS = [
-
   /* where it started — the only pre-AI work */
   {
     name: "Khan Academy — the whole Computer Programming curriculum",
@@ -249,6 +244,7 @@ function renderStats() {
     { n: "6+", l: "Years at it" },
   ];
   const wrap = $("#heroStats");
+  if (!wrap) return;
   stats.forEach((s) => {
     const li = el("li");
     const num = el("span", "n", "0");
@@ -257,15 +253,8 @@ function renderStats() {
     li.appendChild(el("span", "l", s.l));
     wrap.appendChild(li);
   });
-  const fw = $("#facts");
-  if (fw) {
-    facts.forEach(([k, v]) => {
-      const li = el("li");
-      li.appendChild(el("span", "k", k));
-      li.appendChild(el("span", "v", v));
-      fw.appendChild(li);
-    });
-  }
+}
+
 function countUp() {
   document.querySelectorAll(".hero-stats .n").forEach((node) => {
     const raw = node.dataset.target || "0";
@@ -296,6 +285,7 @@ function categories() {
 
 function renderFilters() {
   const wrap = $("#filters");
+  if (!wrap) return;
   wrap.innerHTML = "";
   categories().forEach((cat) => {
     const b = el("button", "chip", cat);
@@ -315,6 +305,7 @@ function matches(p) {
 
 function renderGrid() {
   const grid = $("#grid");
+  if (!grid) return;
   grid.innerHTML = "";
   const list = PROJECTS.filter(matches);
   $("#empty").hidden = list.length > 0;
@@ -325,245 +316,4 @@ function renderGrid() {
     if (p.assisted) card.classList.add("card-assisted");
     card.style.animation = prefersReduced ? "none" : `fade .4s ease ${i * 0.03}s both`;
     if (p.era === "before") card.appendChild(el("span", "badge-featured", "Pre-AI"));
-    else if (p.assisted) card.appendChild(el("span", "badge-assisted", "Built with AI"));
-    const top = el("div", "card-top");
-    top.appendChild(el("div", "card-icon", p.icon));
-    top.appendChild(el("span", "tag", p.year));
-    card.appendChild(top);
-    card.appendChild(el("h3", null, p.name));
-    card.appendChild(el("p", null, p.blurb));
-    const chips = el("div", "chips");
-    p.tags.forEach((t) => chips.appendChild(el("span", null, t)));
-    card.appendChild(chips);
-    card.appendChild(el("span", "card-cta", "View details →"));
-    card.addEventListener("click", () => openModal(p));
-    grid.appendChild(card);
-  });
-}
-
-/* ---------------------------------------------------------------- modal */
-let lastFocus = null;
-function openModal(p) {
-  lastFocus = document.activeElement;
-  $("#modalIcon").textContent = p.icon;
-  $("#modalTitle").textContent = p.name;
-  $("#modalMeta").textContent = `${p.category} · ${p.year}`;
-  $("#modalBody").textContent = p.body;
-  const hl = $("#modalHighlights");
-  hl.innerHTML = "";
-  (p.highlights || []).forEach((h) => hl.appendChild(el("div", null, h)));
-  const tags = $("#modalTags");
-  tags.innerHTML = "";
-  p.tags.forEach((t) => tags.appendChild(el("span", null, t)));
-  $("#modal").hidden = false;
-  document.body.style.overflow = "hidden";
-  $(".modal-close").focus();
-}
-function closeModal() {
-  $("#modal").hidden = true;
-  document.body.style.overflow = "";
-  if (lastFocus) lastFocus.focus();
-}
-
-/* ------------------------------------------------------------- timeline */
-function renderTimeline() {
-  const wrap = $("#timeline");
-  wrap.innerHTML = "";
-  TIMELINE.forEach((t) => {
-    const row = el("div", `tl-item tl-${t.kind} reveal`);
-    row.appendChild(el("div", "tl-dot"));
-    const body = el("div", "tl-body");
-    const head = el("div", "tl-head");
-    head.appendChild(el("h3", null, t.era));
-    head.appendChild(el("span", "tl-period", t.period));
-    body.appendChild(head);
-    body.appendChild(el("p", null, t.body));
-    const chips = el("div", "chips");
-    t.tags.forEach((x) => chips.appendChild(el("span", null, x)));
-    body.appendChild(chips);
-    row.appendChild(body);
-    wrap.appendChild(row);
-  });
-}
-
-function renderInterests() {
-  const wrap = $("#interests");
-  INTERESTS.forEach((it) => {
-    const card = el("article", "interest reveal");
-    card.appendChild(el("span", "glyph", it.glyph));
-    card.appendChild(el("h3", null, it.title));
-    card.appendChild(el("p", null, it.body));
-    card.appendChild(el("div", "rings"));
-    wrap.appendChild(card);
-  });
-}
-
-function renderStack() {
-  const wrap = $("#stackGrid");
-  wrap.innerHTML = "";
-  STACK.forEach((s) => {
-    const card = el("div", "stack-card reveal");
-    card.appendChild(el("h3", null, s.group));
-    const ul = el("ul");
-    s.items.forEach((i) => ul.appendChild(el("li", null, i)));
-    card.appendChild(ul);
-    wrap.appendChild(card);
-  });
-}
-
-/* --------------------------------------------- scratch archive (real data) */
-const SCRATCH = [
-  { y: 2020, items: [
-    ["Drum", "Aug 2020"], ["Slither.io Remix", "Aug 2020"], ["food eater", "Sep 2020"],
-    ["Taco Shooter", "Oct 2020"], ["Cat Climer", "Dec 2020"] ] },
-  { y: 2021, items: [
-    ["Mario Game", "Feb 2021"], ["Platformer", "Mar 2021"], ["Flappy Chicken", "Mar 2021"],
-    ["Zombie Shooter", "Apr 2021"], ["shooter gun", "Apr 2021"], ["Maze", "May 2021"] ] },
-  { y: 2022, items: [
-    ["Scratch Platformer e10", "Feb 2022"], ["Taco Clicker!", "Feb 2022"],
-    ["Moving Shooter", "Feb 2022"], ["Endless Runner", "Feb 2022"],
-    ["Falling Spike Dodger", "Feb 2022"], ["Wall/Spike Dodger", "Feb 2022"],
-    ["Cat Clicker", "Feb 2022"], ["Dungeon Jump", "Mar 2022"],
-    ["Mobile Jumpy Chicken", "Mar 2022"], ["Zombie Apocalypse", "Sep 2022"] ] },
-  { y: "2023–24", items: [["Continued building", "2023–24"], ["33 projects total", "4 years"]] },
-];
-
-function renderArchive() {
-  const wrap = $("#archive");
-  if (!wrap) return;
-  wrap.innerHTML = "";
-  SCRATCH.forEach((grp) => {
-    const col = el("div", "arc-col reveal");
-    const head = el("div", "arc-head");
-    head.appendChild(el("span", "arc-year", String(grp.y)));
-    head.appendChild(el("span", "arc-count", grp.items.length + (typeof grp.y === "number" ? " projects" : "")));
-    col.appendChild(head);
-    const ul = el("ul", "arc-list");
-    grp.items.forEach(([title, date]) => {
-      const li = el("li");
-      li.appendChild(el("span", "arc-dot"));
-      const t = el("span", "arc-title", title);
-      li.appendChild(t);
-      li.appendChild(el("span", "arc-date", date));
-      ul.appendChild(li);
-    });
-    col.appendChild(ul);
-    wrap.appendChild(col);
-  });
-}
-
-/* -------------------------------------------------------------- particles */
-function initParticles() {
-  const canvas = $("#particles");
-  if (!canvas || prefersReduced) return;
-  const ctx = canvas.getContext("2d");
-  let w, h, dots, raf;
-  const DPR = Math.min(2, devicePixelRatio || 1);
-  function size() {
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * DPR; canvas.height = h * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const count = Math.min(70, Math.round((w * h) / 24000));
-    dots = Array.from({ length: count }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
-      r: Math.random() * 1.7 + .6,
-    }));
-  }
-  function accent() {
-    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#6ee7ff";
-  }
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const col = accent();
-    dots.forEach((d) => {
-      d.x += d.vx; d.y += d.vy;
-      if (d.x < 0 || d.x > w) d.vx *= -1;
-      if (d.y < 0 || d.y > h) d.vy *= -1;
-    });
-    ctx.strokeStyle = col; ctx.lineWidth = 1;
-    for (let i = 0; i < dots.length; i++) {
-      for (let j = i + 1; j < dots.length; j++) {
-        const dist = Math.hypot(dots[i].x - dots[j].x, dots[i].y - dots[j].y);
-        if (dist < 118) {
-          ctx.globalAlpha = (1 - dist / 118) * .2;
-          ctx.beginPath(); ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(dots[j].x, dots[j].y); ctx.stroke();
-        }
-      }
-    }
-    ctx.globalAlpha = .6; ctx.fillStyle = col;
-    dots.forEach((d) => { ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); });
-    raf = requestAnimationFrame(draw);
-  }
-  size(); draw();
-  addEventListener("resize", () => { cancelAnimationFrame(raf); size(); draw(); });
-}
-
-/* ------------------------------------------------------------------ init */
-function init() {
-  $("#year").textContent = new Date().getFullYear();
-  renderStats();
-  renderFilters();
-  renderGrid();
-  renderTimeline();
-  renderArchive();
-  renderInterests();
-  renderStack();
-  initParticles();
-
-  const stats = $("#heroStats");
-  if (stats) new IntersectionObserver((es, o) => {
-    if (es[0].isIntersecting) { countUp(); o.disconnect(); }
-  }, { threshold: .3 }).observe(stats);
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
-
-  const nav = $("#nav"), toTop = $("#toTop");
-  const sections = [...document.querySelectorAll("section[id]")];
-  const links = [...document.querySelectorAll("[data-nav]")];
-  const onScroll = () => {
-    nav.classList.toggle("scrolled", scrollY > 8);
-    toTop.classList.toggle("show", scrollY > 700);
-    let cur = "";
-    sections.forEach((s) => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
-    links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" }));
-
-  let t;
-  $("#search").addEventListener("input", (e) => {
-    clearTimeout(t);
-    t = setTimeout(() => { query = e.target.value.trim().toLowerCase(); renderGrid(); }, 120);
-  });
-
-  document.querySelectorAll("[data-close]").forEach((n) => n.addEventListener("click", closeModal));
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#modal").hidden) closeModal(); });
-
-  $("#copyEmail")?.addEventListener("click", async (e) => {
-    const email = e.currentTarget.dataset.email;
-    try { await navigator.clipboard.writeText(email); }
-    catch { const ta = el("textarea"); ta.value = email; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
-    const note = $("#copied"); if (note) { note.hidden = false; setTimeout(() => { note.hidden = true; }, 1800); }
-  });
-
-  const root = document.documentElement;
-  const saved = localStorage.getItem("lk-theme");
-  if (saved) root.dataset.theme = saved;
-  $("#themeToggle").addEventListener("click", () => {
-    const next = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    localStorage.setItem("lk-theme", next);
-  });
-
-  addEventListener("pointermove", (e) => {
-    root.style.setProperty("--glow-x", e.clientX + "px");
-    root.style.setProperty("--glow-y", e.clientY + "px");
-  }, { passive: true });
-}
-
-document.addEventListener("DOMContentLoaded", init);
+    else if
