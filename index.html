@@ -11,7 +11,7 @@
 <meta property="og:description" content="Started programming in elementary school. Khan Academy, Scratch, Unity, Godot — hand-written code, years before AI tooling." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -62,67 +62,99 @@
     <a class="scroll-hint" href="#about" aria-label="Scroll down"><span></span></a>
   </section>
 
-  <section class="section section-alt" id="about">
-    <div class="wrap about-stream">
-      <div class="about-intro reveal">
+  <section class="section section-alt about-section" id="about">
+    <div class="wrap">
+      <div class="about-top reveal">
         <p class="about-kicker">About · For The Horowitz Andreessen Academy</p>
         <h2>Luke Kruse</h2>
         <p class="about-lead">
           To the Horowitz Andreessen administrators: I am a sophomore with top-0.1% cognitive and
           academic scores who started AP math as a freshman, now takes <strong>AP Calculus, AP
           Physics, and AP European History</strong>, thrived at Astra Nova, and brings years of
-          grit from Brazilian Jiu-Jitsu while independently building software, games, and AI
-          projects.
+          grit from Brazilian Jiu-Jitsu while independently building software, games, and AI projects.
         </p>
       </div>
 
-      <div class="about-block reveal">
-        <h3>Standardized Testing (May 2024 · Age 13)</h3>
-        <ul class="about-list">
-          <li><strong>WISC-V Cognitive Proficiency — 145 (99.9th percentile):</strong> Measures processing speed and working memory; hit the test ceiling on <strong>Arithmetic</strong> (scaled 20, Extended Norms, &gt;99.9th) and <strong>Cancellation</strong> (scaled 19, 99.9th).</li>
-          <li><strong>WIAT-4 Total Achievement &amp; Math — 141 (99.7th percentile, &gt;12.9 grade eq.):</strong> Post-high-school math and problem-solving in 8th grade.</li>
-          <li><strong>WIAT-4 Written Expression — 150 (&gt;99.9th percentile, &gt;12.9 grade eq.):</strong> Post-high-school analytical writing.</li>
-        </ul>
-        <p class="about-ref">
-          <strong>Reference:</strong> Beverly A. Januszewski, Ph.D., Licensed Psychologist (PSY16199), Ventura, CA
-          (<a href="https://drjanuszewski.com" target="_blank" rel="noopener">drjanuszewski.com</a>). Official score summary available upon request.
-        </p>
-      </div>
-
-      <div class="about-block reveal">
-        <h3>Astra Nova School (2024–2025)</h3>
-        <p>
-          Attended part-time after school alongside 8th grade, earning <strong>Thriving</strong>
-          evaluations across all courses and <strong>Thriving with Distinction</strong> in
-          <em>Problem-Solving: Math &amp; Logic Puzzles</em>. Standout courses: Fusion 360, 3D
-          Level Design (Unity), Ethical Hacking, Python, Retro Games with Lua (TIC-80), and Physics.
-        </p>
-        <p class="about-ref">
-          <strong>Reference:</strong> Astra Nova evaluations available upon request.
-        </p>
-      </div>
-
-      <div class="about-block about-bjj reveal">
-        <div class="about-bjj-text">
-          <h3>Brazilian Jiu-Jitsu</h3>
-          <p>
-            Training since age 8 and regularly coaching kids' classes. Spent two years training
-            directly under <strong>Professor James Driskill</strong> (3rd-degree black belt under
-            Grandmaster Rickson Gracie and Rickson's longtime teaching assistant), who awarded my
-            orange belt.
-          </p>
+      <div class="about-grid">
+        <!-- Column 1: Testing -->
+        <article class="about-col reveal">
+          <div class="about-col-head">
+            <h3>Standardized Testing</h3>
+            <span class="about-tag">May 2024 · Age 13</span>
+          </div>
+          <ul class="about-scores">
+            <li>
+              <span class="sc-num">145</span>
+              <span><strong>WISC-V Cognitive Proficiency</strong> · 99.9th %ile (speed &amp; working memory)</span>
+            </li>
+            <li>
+              <span class="sc-num">141</span>
+              <span><strong>WIAT-4 Achievement &amp; Math</strong> · 99.7th %ile (&gt;12.9 grade eq.)</span>
+            </li>
+            <li>
+              <span class="sc-num">150</span>
+              <span><strong>WIAT-4 Written Expression</strong> · &gt;99.9th %ile (&gt;12.9 grade eq.)</span>
+            </li>
+            <li>
+              <span class="sc-num">20 / 19</span>
+              <span><strong>WISC-V Ceiling</strong> · Arithmetic (20, Ext. Norms) &amp; Cancellation (19)</span>
+            </li>
+          </ul>
           <p class="about-ref">
-            <strong>Reference:</strong> Professor James Driskill — 3rd-degree black belt under Grandmaster Rickson Gracie.
+            <strong>Ref:</strong> Beverly A. Januszewski, Ph.D. (PSY16199),
+            <a href="https://drjanuszewski.com" target="_blank" rel="noopener">drjanuszewski.com</a> · Summary on request.
           </p>
-        </div>
-        <figure class="bjj-figure">
-          <img
-            src="5421.png"
-            alt="Luke Kruse receiving his orange belt from Professor James Driskill"
-            loading="lazy"
-          />
-          <figcaption>Receiving my orange belt from Professor James Driskill.</figcaption>
-        </figure>
+        </article>
+
+        <!-- Column 2: Astra Nova -->
+        <article class="about-col reveal">
+          <div class="about-col-head">
+            <h3>Astra Nova School</h3>
+            <span class="about-tag">2024–2025</span>
+          </div>
+          <p class="about-col-copy">
+            Attended part-time after school alongside 8th grade, earning <strong>Thriving</strong>
+            across all courses and <strong>Thriving with Distinction</strong> in
+            <em>Problem-Solving: Math &amp; Logic Puzzles</em>.
+          </p>
+          <div class="chips about-chips">
+            <span>Fusion 360</span>
+            <span>Unity 3D Level Design</span>
+            <span>Ethical Hacking</span>
+            <span>Python</span>
+            <span>Lua (TIC-80)</span>
+            <span>Physics</span>
+          </div>
+          <p class="about-ref">
+            <strong>Ref:</strong> Astra Nova evaluations available upon request.
+          </p>
+        </article>
+
+        <!-- Column 3: BJJ -->
+        <article class="about-col reveal">
+          <div class="about-col-head">
+            <h3>Brazilian Jiu-Jitsu</h3>
+            <span class="about-tag">Since age 8</span>
+          </div>
+          <div class="bjj-compact">
+            <img
+              src="5421.png"
+              alt="Luke Kruse receiving his orange belt from Professor James Driskill"
+              loading="lazy"
+            />
+            <div>
+              <p class="about-col-copy">
+                Regularly coaches kids' classes. Trained 2 years directly under
+                <strong>Prof. James Driskill</strong> (3rd-degree black belt under Grandmaster
+                Rickson Gracie), who awarded my orange belt.
+              </p>
+              <span class="bjj-cap">Receiving my orange belt from Prof. James Driskill.</span>
+            </div>
+          </div>
+          <p class="about-ref">
+            <strong>Ref:</strong> Professor James Driskill — 3rd-degree black belt under Rickson Gracie.
+          </p>
+        </article>
       </div>
     </div>
   </section>
