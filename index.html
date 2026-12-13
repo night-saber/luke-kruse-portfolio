@@ -147,33 +147,135 @@
   </section>
 
   <section class="section" id="about">
-    <div class="wrap about">
-      <div class="about-copy reveal">
-        <h2>About</h2>
-        <p>
-          I'm Luke — a 15-year-old developer from Solvang, California, who started writing code in elementary
-          school, years before AI could write it for me. Khan Academy's JavaScript and Processing
-          lessons were my first language; Scratch was where I learned to build games; Unity and
-          Godot came next.
-        </p>
-        <p>
-          That early, unassisted practice is the whole reason I can build what I build now. I don't
-          reach for AI to figure out the problem — I reach for it to go faster on a problem I already
-          understand. There's a real difference, and it only comes from having done it the hard way.
-        </p>
-        <p>
-          Today I build Minecraft plugins, games and web apps. Math is the through-line: whether it's
-          attack-speed curves, drop rates, or a voice-cloning pipeline, the interesting part is almost
-          always the model underneath. And when I'm not at a keyboard, I'm on the mat.
-        </p>
+    <div class="wrap">
+      <div class="about">
+        <div class="about-copy reveal">
+          <p class="about-kicker">About</p>
+          <h2>Luke Kruse</h2>
+          <p class="about-lead">
+            High school sophomore taking <strong>AP Calculus</strong>, <strong>AP Physics</strong>,
+            and <strong>AP European History</strong> while independently building software, games,
+            and AI projects.
+          </p>
+          <p>
+            Based in Solvang, California, I started writing code in elementary school—years before
+            AI could write it for me. Khan Academy's JavaScript and Processing curriculum was my
+            first language; Scratch was where I learned to ship games; Unity, Godot, and Java
+            followed. That unassisted foundation is why I use AI as a force multiplier on systems I
+            already understand rather than a crutch.
+          </p>
+          <p>
+            Math is the through-line across everything I build—from combat curves and procedural
+            world generation to signal-processing pipelines. Away from the keyboard, I'm on the mat
+            training and helping coach kids' Brazilian Jiu-Jitsu.
+          </p>
+        </div>
+
+        <aside class="about-card reveal">
+          <h3>At a glance</h3>
+          <ul class="facts" id="facts"></ul>
+        </aside>
       </div>
-      <aside class="about-card reveal">
-        <h3>At a glance</h3>
-        <ul class="facts" id="facts"></ul>
-      </aside>
+
+      <div class="about-pillars">
+        <!-- Standardized Testing & Evaluation -->
+        <article class="pillar-card pillar-eval reveal">
+          <div class="pillar-head">
+            <div>
+              <span class="pillar-badge">Standardized Testing &amp; Evaluation</span>
+              <h3>Psychoeducational Assessment (WISC-V &amp; WIAT-4)</h3>
+            </div>
+            <span class="pillar-meta">May 2024 · Age 13</span>
+          </div>
+
+          <div class="score-grid">
+            <div class="score-tile">
+              <span class="score-val">145</span>
+              <span class="score-label">Cognitive Proficiency (WISC-V)</span>
+              <span class="score-sub">99.9th percentile</span>
+            </div>
+            <div class="score-tile">
+              <span class="score-val">141</span>
+              <span class="score-label">Total Achievement &amp; Math (WIAT-4)</span>
+              <span class="score-sub">99.7th percentile · &gt;12.9 grade eq.</span>
+            </div>
+            <div class="score-tile">
+              <span class="score-val">150</span>
+              <span class="score-label">Written Expression (WIAT-4)</span>
+              <span class="score-sub">&gt;99.9th percentile · &gt;12.9 grade eq.</span>
+            </div>
+            <div class="score-tile score-tile-accent">
+              <span class="score-val">20 / 19</span>
+              <span class="score-label">WISC-V Ceiling Subtests</span>
+              <span class="score-sub">Arithmetic (20, Extended Norms, &gt;99.9th) · Cancellation / Processing Speed (19, 99.9th)</span>
+            </div>
+          </div>
+
+          <p class="pillar-footnote">
+            Administered by <strong>Beverly A. Januszewski, Ph.D.</strong>, Licensed Psychologist (PSY16199),
+            Ventura, CA (<a href="https://drjanuszewski.com" target="_blank" rel="noopener">drjanuszewski.com</a>).
+            Official score summary from Dr. Januszewski is on hand and available upon request.
+          </p>
+        </article>
+
+        <div class="about-duo">
+          <!-- Astra Nova School -->
+          <article class="pillar-card reveal">
+            <div class="pillar-head">
+              <div>
+                <span class="pillar-badge pillar-badge-cyan">Enrichment · 2024–2025</span>
+                <h3>Astra Nova School</h3>
+              </div>
+            </div>
+            <p>
+              Attended part-time after school alongside full-time public school in 8th grade, earning
+              <strong>Thriving</strong> evaluations across coursework—including
+              <strong>Thriving with Distinction</strong> in <em>Problem-Solving: Math &amp; Logic Puzzles</em>.
+            </p>
+            <p class="pillar-subhead">Standout courses</p>
+            <div class="chips">
+              <span>Fusion 360: Digital Prototyping</span>
+              <span>3D Level Design with Unity</span>
+              <span>Ethical Hacking</span>
+              <span>Python</span>
+              <span>Retro Games with Lua (TIC-80)</span>
+              <span>Physics</span>
+            </div>
+          </article>
+
+          <!-- Brazilian Jiu-Jitsu -->
+          <article class="pillar-card pillar-bjj reveal">
+            <div class="pillar-head">
+              <div>
+                <span class="pillar-badge pillar-badge-green">Athletics &amp; Leadership</span>
+                <h3>Brazilian Jiu-Jitsu</h3>
+              </div>
+              <span class="pillar-meta">Since age 8</span>
+            </div>
+            <div class="bjj-layout">
+              <div class="bjj-copy">
+                <p>
+                  Trained since age 8 and regularly helps coach kids' classes. Spent two years
+                  training directly under <strong>Professor James Driskill</strong> (3rd-degree
+                  black belt under Grandmaster Rickson Gracie and Rickson's longtime teaching
+                  assistant), who awarded my orange belt.
+                </p>
+              </div>
+              <figure class="bjj-figure">
+                <img
+                  src="assets/orange-belt.jpg"
+                  alt="Luke Kruse receiving his orange belt from Professor James Driskill"
+                  loading="lazy"
+                />
+                <figcaption>Receiving my orange belt from Professor James Driskill.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
-
+  
   <section class="section section-alt" id="contact">
     <div class="wrap contact reveal">
       <h2>Let's build something</h2>
