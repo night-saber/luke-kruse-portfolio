@@ -257,14 +257,15 @@ function renderStats() {
     li.appendChild(el("span", "l", s.l));
     wrap.appendChild(li);
   });
-  const facts = [
-    ["Grade", "10th (Sophomore)"],
-    ["Current APs", "Calc · Physics · Euro"],
-    ["Started coding", "2019 (Khan Academy)"],
-    ["Astra Nova", "Thriving w/ Distinction"],
-    ["BJJ", "Orange belt · Kids coach"],
-    ["Based in", "Solvang, California"],
-  ];
+  const fw = $("#facts");
+  if (fw) {
+    facts.forEach(([k, v]) => {
+      const li = el("li");
+      li.appendChild(el("span", "k", k));
+      li.appendChild(el("span", "v", v));
+      fw.appendChild(li);
+    });
+  }
   const fw = $("#facts");
   facts.forEach(([k, v]) => {
     const li = el("li");
