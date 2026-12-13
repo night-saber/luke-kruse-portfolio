@@ -266,15 +266,6 @@ function renderStats() {
       fw.appendChild(li);
     });
   }
-  const fw = $("#facts");
-  facts.forEach(([k, v]) => {
-    const li = el("li");
-    li.appendChild(el("span", "k", k));
-    li.appendChild(el("span", "v", v));
-    fw.appendChild(li);
-  });
-}
-
 function countUp() {
   document.querySelectorAll(".hero-stats .n").forEach((node) => {
     const raw = node.dataset.target || "0";
